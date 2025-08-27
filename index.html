@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSphere | Innovative Technology Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles and CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a0a2a;
+            --secondary: #00f2ff;
+            --accent: #ff005e;
+            --light: #f5f5f7;
+            --dark: #050517;
+            --text: #e0e0e0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 94, 0.05) 0%, transparent 20%);
+        }
+
+        /* Layout Components */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(5, 5, 23, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--secondary);
+        }
+
+        nav a.active:after {
+            width: 100%;
+        }
+
+        /* Page Content Area */
+        #content {
+            padding-top: 100px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(10, 10, 42, 0.8) 0%, var(--dark) 100%);
+            border-radius: 20px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, transparent 20%, var(--dark) 70%);
+            transform: rotate(0deg);
+            animation: rotate 20s linear infinite;
+            opacity: 0.1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: var(--light);
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: rgba(5, 5, 23, 0.6);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card:hover:before {
+            height: 100%;
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: rgba(5, 5, 23, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            height: 200px;
+            background: linear-gradient(45deg, #1a1a40, #2d2d6e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img i {
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.7;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .product-content p {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat {
+            padding: 20px;
+            background: rgba(5, 5, 23, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat p {
+            color: #aaa;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-column p {
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links i {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <i class="fas fa-microchip"></i>
+                    <span>TechSphere</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('services')">Services</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('products')">Products</a></li>
+                        <li><a href="#" class="nav-link" onclick="showPage('about')">About</a></li>
+                        <li><a href="#" class="btn" onclick="showPage('contact')">Get Started</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <h1>Innovative Technology Solutions</h1>
+                    <p>We provide cutting-edge technology solutions to transform your business and drive growth in the digital age.</p>
+                    <a href="#" class="btn" onclick="showPage('services')">Explore Our Services <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud Computing</h3>
+                        <p>Scalable cloud solutions for businesses of all sizes. Our cloud services ensure high availability and security for your data.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI & Machine Learning</h3>
+                        <p>Leverage the power of artificial intelligence to gain insights, automate processes, and make data-driven decisions.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Cyber Security</h3>
+                        <p>Protect your business from evolving threats with our comprehensive cybersecurity solutions and monitoring services.</p>
+                    </div>
+                </div>
+
+                <div class="about-preview">
+                    <h2 class="section-title">Why Choose TechSphere?</h2>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <p>With over a decade of experience in the tech industry, we've helped hundreds of businesses transform their operations through innovative technology solutions.</p>
+                            <p>Our team of experts stays ahead of the curve, constantly learning and adapting to new technologies to provide our clients with the best solutions available.</p>
+                            <a href="#" class="btn" onclick="showPage('about')">Learn More About Us</a>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <h3>250+</h3>
+                                <p>Clients</p>
+                            </div>
+                            <div class="stat">
+                                <h3>98%</h3>
+                                <p>Customer Satisfaction</p>
+                            </div>
+                            <div class="stat">
+                                <h3>15+</h3>
+                                <p>Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud Computing</h3>
+                        <p>Our cloud solutions provide scalable infrastructure, platform, and software services tailored to your business needs. We offer migration, management, and optimization services for all major cloud platforms.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI & Machine Learning</h3>
+                        <p>Implement cutting-edge AI solutions including predictive analytics, natural language processing, computer vision, and recommendation systems to transform your business operations.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Cyber Security</h3>
+                        <p>Comprehensive security assessments, threat detection, incident response, and security training to protect your digital assets from evolving cyber threats.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Software Development</h3>
+                        <p>Custom software solutions built with the latest technologies. From web applications to mobile apps, we create software that solves your specific business challenges.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Data Analytics</h3>
+                        <p>Turn your data into actionable insights with our advanced analytics services. We help you collect, process, and analyze data to drive informed decision-making.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-server"></i>
+                        <h3>IT Infrastructure</h3>
+                        <p>Design, implementation, and management of robust IT infrastructure solutions that ensure reliability, scalability, and performance for your business.</p>
+                    </div>
+                </div>
+
+                <div class="process">
+                    <h2 class="section-title">Our Process</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <i class="fas fa-search"></i>
+                            <h3>Discovery</h3>
+                            <p>We begin by thoroughly understanding your business needs, challenges, and goals to develop a comprehensive strategy.</p>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-pencil-alt"></i>
+                            <h3>Design</h3>
+                            <p>Our experts design tailored solutions that address your specific requirements while ensuring scalability and future growth.</p>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-cogs"></i>
+                            <h3>Implementation</h3>
+                            <p>We deploy solutions using industry best practices, with minimal disruption to your ongoing operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div id="products" class="page">
+            <div class="container">
+                <h2 class="section-title">Our Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>SecureSphere</h3>
+                            <p>Comprehensive cybersecurity suite with real-time threat detection, vulnerability assessment, and incident response.</p>
+                            <div class="product-price">$199/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>CloudFlex</h3>
+                            <p>Scalable cloud infrastructure solution with automatic scaling, high availability, and 24/7 monitoring.</p>
+                            <div class="product-price">From $299/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>DataInsight Pro</h3>
+                            <p>Advanced analytics platform with predictive modeling, data visualization, and custom reporting capabilities.</p>
+                            <div class="product-price">$249/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>AutoMind</h3>
+                            <p>AI-powered automation platform that streamlines business processes and reduces manual workloads.</p>
+                            <div class="product-price">$349/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>AppSphere</h3>
+                            <p>Cross-platform mobile application development framework with built-in security and analytics.</p>
+                            <div class="product-price">$199/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="product-content">
+                            <h3>ConnectPro</h3>
+                            <p>Enterprise-grade networking solution with seamless integration, high throughput, and advanced security.</p>
+                            <div class="product-price">$399/month</div>
+                            <a href="#" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="container">
+                <h2 class="section-title">About TechSphere</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Innovating Since 2008</h2>
+                        <p>TechSphere was founded with a vision to transform businesses through innovative technology solutions. Our journey began in a small garage with just three passionate technologists, and today we've grown to a team of over 200 experts serving clients worldwide.</p>
+                        <p>We believe in the power of technology to solve complex business challenges and create new opportunities. Our approach combines deep technical expertise with a thorough understanding of business dynamics to deliver solutions that drive real value.</p>
+                        <p>At TechSphere, we're committed to staying at the forefront of technological innovation, constantly exploring emerging technologies and methodologies to better serve our clients.</p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3>15+</h3>
+                            <p>Years in Business</p>
+                        </div>
+                        <div class="stat">
+                            <h3>200+</h3>
+                            <p>Team Members</p>
+                        </div>
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Our Leadership Team</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Sarah Johnson</h3>
+                        <p>CEO & Founder</p>
+                        <p>With over 20 years of experience in the tech industry, Sarah leads TechSphere with vision and passion for innovation.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Michael Chen</h3>
+                        <p>CTO</p>
+                        <p>Michael oversees our technical strategy and ensures we remain at the cutting edge of technology developments.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Jessica Williams</h3>
+                        <p>COO</p>
+                        <p>Jessica manages our operations and ensures the seamless delivery of services to our clients worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="container">
+                <h2 class="section-title">Get Started With TechSphere</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Ready to Transform Your Business?</h2>
+                        <p>Contact us today to discuss how our technology solutions can help your business grow and thrive in the digital age. Our experts are ready to understand your challenges and propose tailored solutions.</p>
+                        <p>Fill out the form or use one of the contact methods below to get in touch with our team. We typically respond to all inquiries within 24 hours.</p>
+                        
+                        <div class="contact-info">
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                            <p><i class="fas fa-envelope"></i> info@techsphere.com</p>
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Tech Avenue, San Francisco, CA 94103</p>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <form class="contact-form">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="email" placeholder="Your Email" required>
+                            <input type="text" placeholder="Company Name">
+                            <select>
+                                <option>Select Service</option>
+                                <option>Cloud Computing</option>
+                                <option>AI & Machine Learning</option>
+                                <option>Cyber Security</option>
+                                <option>Software Development</option>
+                                <option>Data Analytics</option>
+                                <option>IT Infrastructure</option>
+                            </select>
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                            <button type="submit" class="btn">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechSphere</h3>
+                    <p>Leading provider of innovative technology solutions for businesses worldwide. Transforming operations through cutting-edge technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" onclick="showPage('services')"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#" onclick="showPage('products')"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="#" onclick="showPage('about')"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cloud Computing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> AI & Machine Learning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cyber Security</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Software Development</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Data Analytics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to get the latest updates on technology trends and industry insights.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TechSphere. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to show the selected page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active navigation link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding nav link
+            const activeNavLink = document.querySelector(`.nav-link[onclick="showPage('${pageId}')"]`);
+            if (activeNavLink) {
+                activeNavLink.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.service-card, .product-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.3)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+                });
+            });
+            
+            // Form submission handlers
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Form submission simulated for demonstration purposes.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
